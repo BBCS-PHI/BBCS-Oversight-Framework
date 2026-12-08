@@ -55,14 +55,42 @@ run_all <- function(conn, indicator_ids = "All", schema_name, table_name) {
 
   cli::cli_h1("Phase 1")
 
+
   cli::cli_alert_info("Running data extraction")
 
   DBI::dbExecute(
     conn,
     "EXEC [Cluster_BBCS].[BBCS].[Oversight_Framework_Phase_1_Staging_Data_Insert_All]"
   )
-
-
+  
+  phase1_execution_log <- DBI::dbGetQuery(
+    conn,
+    "
+  SELECT
+       SP_Refresh_Date
+      ,SP_Refresh_DateTime
+      ,Indicator_ID
+      ,SP_Name
+      ,SP_Execution_Status
+      ,SP_Start_DateTime
+      ,SP_End_DateTime
+      ,SP_Duration_Seconds
+      ,SP_Rows_Before
+      ,SP_Rows_After
+      ,SP_Rows_Loaded
+      ,SP_Error_Flag
+      ,SP_Error_Number
+      ,Indicator_Latest_End_Date
+      ,Indicator_New_Data_Flag
+      ,SP_Error_Message
+  FROM [BBCS].[Oversight_Framework_Fact_SQL_Staging_Data_Refresh_DQ]
+  ORDER BY Indicator_ID
+  "
+  )
+  
+  # Save SP execution log
+  assign("phase1_execution_log", phase1_execution_log, envir = .GlobalEnv)
+  
   cli::cli_alert_success("Process completed.")
 
   #-------------------- Phase 2 ------------------------------------------------
@@ -190,7 +218,6 @@ output <- run_all(conn = conn,
                   schema_name = "BBCS",
                   table_name = "Oversight_Framework_Fact_Final_Input_Data")
 
-
 #5. Run all DQ checks ----------------------------------------------------------
 
 run_all_dq_checks(df = output$result$combined_calc_dfs,
@@ -200,7 +227,6 @@ run_all_dq_checks(df = output$result$combined_calc_dfs,
 
 #6. Standardize output ---------------------------------------------------------
 result <- output$result$combined_calc_dfs |>
-  dplyr::filter(time_period_type %in% c("1 year", "Monthly", "Quarterly")) |> 
   dplyr::mutate(insertion_date_time = Sys.time()) |>
   dplyr::mutate(
     indicator_id     = as.integer(indicator_id),
