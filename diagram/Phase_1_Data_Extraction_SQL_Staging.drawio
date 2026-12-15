@@ -1,0 +1,240 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="phase1" name="Phase 1 Data Extraction">
+    <mxGraphModel dx="2843" dy="1075" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#163B62;strokeColor=#163B62;fontColor=#FFFFFF;fontSize=28;fontStyle=1;align=center;verticalAlign=middle;" value="Phase 1 – Data Extraction (SQL Staging)" vertex="1">
+          <mxGeometry height="52" width="1690" x="10" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#163B62;strokeColor=#163B62;fontColor=#FFFFFF;fontSize=16;align=center;verticalAlign=middle;" value="Stored Procedure: [BBCS].[Oversight_Framework_Phase_1_Staging_Data_Insert_All]" vertex="1">
+          <mxGeometry height="36" width="1690" x="10" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="aim" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F0FA;strokeColor=none;fontSize=16;align=center;verticalAlign=middle;" value="&lt;b&gt;Aim:&lt;/b&gt; Run all individual metric stored procedures to extract and load data into the SQL Staging table, with logging and data quality tracking." vertex="1">
+          <mxGeometry height="42" width="1400" x="150" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="inputs_bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#B8CBE0;" value="" vertex="1">
+          <mxGeometry height="150" width="360" x="10" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="inputs_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CFE2F3;strokeColor=none;fontSize=20;fontStyle=1;align=center;" value="Inputs" vertex="1">
+          <mxGeometry height="38" width="360" x="10" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="inputs_text" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=16;align=left;verticalAlign=top;" value="• Indicator list (with stored procedure names)&lt;br/&gt;• Previous refresh DQ data (latest dates)" vertex="1">
+          <mxGeometry height="90" width="290" x="55" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="init_bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF5FC;strokeColor=#6BA7DF;" value="" vertex="1">
+          <mxGeometry height="610" width="350" x="10" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="init_title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CFE2F3;strokeColor=none;fontSize=20;fontStyle=1;align=center;" value="1. Initialise and prepare" vertex="1">
+          <mxGeometry height="42" width="360" x="10" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="init1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Start procedure&lt;br/&gt;(SET NOCOUNT, XACT_ABORT)" vertex="1">
+          <mxGeometry height="58" width="300" x="40" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="init2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Capture current refresh&lt;br/&gt;date and time" vertex="1">
+          <mxGeometry height="58" width="300" x="40" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="init3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Remove temporary tables&lt;br/&gt;(if they exist)" vertex="1">
+          <mxGeometry height="58" width="300" x="40" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="init4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Capture latest dates from&lt;br/&gt;previous refresh&lt;br/&gt;(for “new data” checks)" vertex="1">
+          <mxGeometry height="76" width="300" x="40" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="init5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Build list of child stored procedures&lt;br/&gt;&lt;br/&gt;(e.g. Clinical_Strategy_...,&lt;br/&gt;Oversight_Framework_...)" vertex="1">
+          <mxGeometry height="105" width="300" x="40" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="init6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Create execution log&lt;br/&gt;(#sp_execution_log)" vertex="1">
+          <mxGeometry height="58" width="300" x="40" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="loop_bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8E8F8;strokeColor=#A987D1;opacity=75;" value="" vertex="1">
+          <mxGeometry height="865" width="760" x="400" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="loop_title" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9C8F0;strokeColor=none;fontColor=#3E1F70;fontSize=21;fontStyle=1;align=center;" value="2. Run each child stored procedure (loop)" vertex="1">
+          <mxGeometry height="45" width="760" x="400" y="171" as="geometry" />
+        </mxCell>
+        <mxCell id="start_loop" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#D5EFCE;strokeColor=#5B9C5B;fontSize=17;fontStyle=1;" value="Start loop" vertex="1">
+          <mxGeometry height="42" width="170" x="675" y="229" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-3" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="loop1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="decision" parent="1" style="shape=rhombus;whiteSpace=wrap;html=1;fillColor=#FBEAC4;strokeColor=#B6923A;fontSize=16;fontStyle=1;" value="More&lt;br/&gt;procedures&lt;br/&gt;to run?" vertex="1">
+          <mxGeometry height="120" width="130" x="695" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="yes" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5EFCE;strokeColor=none;fontSize=13;fontStyle=1;" value="Yes" vertex="1">
+          <mxGeometry height="28" width="55" x="780" y="407.5" as="geometry" />
+        </mxCell>
+        <mxCell id="no" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8D7DA;strokeColor=none;fontSize=13;fontStyle=1;" value="No" vertex="1">
+          <mxGeometry height="28" width="55" x="890" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="loop1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Get next stored procedure name&lt;br/&gt;(from #sp_list)" vertex="1">
+          <mxGeometry height="58" width="400" x="560" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="loop2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Count rows in staging table&lt;br/&gt;(before run)" vertex="1">
+          <mxGeometry height="58" width="400" x="560" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="loop3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Delete existing staging data for the&lt;br/&gt;relevant indicator" vertex="1">
+          <mxGeometry height="58" width="400" x="560" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="loop4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Execute the child stored procedure&lt;br/&gt;(INSERT data into staging table)" vertex="1">
+          <mxGeometry height="58" width="400" x="560" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="success_hdr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5EFCE;strokeColor=#5B9C5B;fontSize=16;fontStyle=1;" value="On success" vertex="1">
+          <mxGeometry height="38" width="190" x="505" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="success_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5FFF2;strokeColor=#5B9C5B;fontSize=14;align=left;verticalAlign=middle;spacingLeft=14;" value="• Commit transaction&lt;br/&gt;• Count rows after run&lt;br/&gt;• Calculate rows loaded&lt;br/&gt;• Log as “Success”" vertex="1">
+          <mxGeometry height="105" width="280" x="460" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="error_hdr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8D7DA;strokeColor=#C95C5C;fontSize=16;fontStyle=1;" value="On error" vertex="1">
+          <mxGeometry height="38" width="190" x="840" y="774" as="geometry" />
+        </mxCell>
+        <mxCell id="error_box" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF6F6;strokeColor=#C95C5C;fontSize=14;align=left;verticalAlign=middle;spacingLeft=14;" value="• Roll back transaction&lt;br/&gt;• Capture error number and message&lt;br/&gt;• Log as “Failed”" vertex="1">
+          <mxGeometry height="105" width="300" x="785" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="next" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAF7;strokeColor=#5C9BD3;fontSize=15;fontStyle=1;" value="Move to next stored procedure&lt;br/&gt;(increment counter)" vertex="1">
+          <mxGeometry height="55" width="315" x="645" y="975" as="geometry" />
+        </mxCell>
+        <mxCell id="finish_bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EEF5FC;strokeColor=#6BA7DF;" value="" vertex="1">
+          <mxGeometry height="345" width="490" x="1200" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="finish_title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CFE2F3;strokeColor=none;fontSize=21;fontStyle=1;align=center;" value="3. Finish and save results" vertex="1">
+          <mxGeometry height="42" width="490" x="1200" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="finish1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Insert execution results into DQ check table&lt;br/&gt;(Oversight_Framework_Fact_SQL_&lt;br/&gt;Staging_Data_Refresh_DQ)" vertex="1">
+          <mxGeometry height="95" width="430" x="1217.5" y="312.5" as="geometry" />
+        </mxCell>
+        <mxCell id="finish2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#365B7D;fontSize=15;align=center;verticalAlign=middle;" value="Update “new data” flag&lt;br/&gt;(based on latest end dates)" vertex="1">
+          <mxGeometry height="65" width="430" x="1217.5" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#D5EFCE;strokeColor=#5B9C5B;fontSize=17;fontStyle=1;" value="End" vertex="1">
+          <mxGeometry height="42" width="115" x="1375" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="outputs_bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0FAEA;strokeColor=#8BC46A;" value="" vertex="1">
+          <mxGeometry height="240" width="490" x="1200" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="outputs_title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D7F0C4;strokeColor=none;fontSize=21;fontStyle=1;align=center;" value="Outputs" vertex="1">
+          <mxGeometry height="42" width="490" x="1200" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="outputs_text" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=none;fontSize=15;align=left;verticalAlign=top;" value="Data loaded into SQL Staging table&lt;br&gt;   [Oversight_Framework_Fact_SQL_Staging_Data]&lt;br&gt;&lt;br&gt;DQ and execution log for each metric&lt;br&gt;   (held in the DQ check table)&lt;br&gt;&lt;br&gt;Indicators flagged for new data&lt;br&gt;   (since previous refresh)" vertex="1">
+          <mxGeometry height="172.5" width="388.5" x="1271.5" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="outcome" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6E8F7;strokeColor=#9DBFDB;fontSize=16;align=left;verticalAlign=middle;spacingLeft=18;" value="&lt;b&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Outcome&lt;/b&gt;     All metric stored procedures are run, data is refreshed in the SQL Staging table, and execution results are recorded for data quality and monitoring." vertex="1">
+          <mxGeometry height="58" width="1680" x="10" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="e_in" edge="1" parent="1" source="inputs_bg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="init_title" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i1" edge="1" parent="1" source="init1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="init2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i2" edge="1" parent="1" source="init2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="init3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i3" edge="1" parent="1" source="init3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="init4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i4" edge="1" parent="1" source="init4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="init5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i5" edge="1" parent="1" source="init5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="init6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sloop" edge="1" parent="1" source="start_loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="decision" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1" edge="1" parent="1" source="loop1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="loop2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l2" edge="1" parent="1" source="loop2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="loop3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3" edge="1" parent="1" source="loop3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="loop4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_success" edge="1" parent="1" source="loop4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="success_hdr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_error" edge="1" parent="1" source="loop4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="error_hdr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sb_next" edge="1" parent="1" source="success_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="next" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_eb_next" edge="1" parent="1" source="error_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="next" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_back" edge="1" parent="1" source="next" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="decision" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="1002.5" />
+              <mxPoint x="430" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_no" edge="1" parent="1" source="decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="finish1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f1" edge="1" parent="1" source="finish1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="finish2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_f2" edge="1" parent="1" source="finish2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;" target="end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-1" edge="1" parent="1" source="init_bg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.591;entryDx=0;entryDy=0;entryPerimeter=0;" target="loop_bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-4" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Material_Audio___Video-2641/loop-1041.svg" value="" vertex="1">
+          <mxGeometry height="28" width="20.36" x="659" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-5" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/fluent-emoji/1/Cross_mark.svg" value="" vertex="1">
+          <mxGeometry height="22" width="22" x="868" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-7" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Miscellaneous-2232/check-646.svg" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="520" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-8" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Material_Audio___Video-2641/loop-1041.svg" value="" vertex="1">
+          <mxGeometry height="36" width="26.18" x="520" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-9" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Ecommerce_Online_Shop-2673/List-734.svg" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="588" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-10" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/hero-icons/1/Solid_Chart_Bar.svg" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="592" y="537" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-11" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/material-symbols/1/Delete.svg" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="592" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-12" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Material_Core-2642/settings-1197.svg" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="592" y="689" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-13" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/font-awesome/1/Table.svg" value="" vertex="1">
+          <mxGeometry height="36" width="31.5" x="1240" y="339" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-14" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Miscellaneous-2232/update-624.svg" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1248.75" y="463.5" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-15" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/hero-icons/1/Solid_Chart_Bar.svg" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="1328" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-16" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Miscellaneous-2232/check-646.svg" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1220" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-17" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Miscellaneous-2232/check-646.svg" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1220.75" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-18" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Miscellaneous-2232/check-646.svg" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1220.75" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-19" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/assets/generic/1/Goals-54.svg" value="" vertex="1">
+          <mxGeometry height="45" width="44.57" x="40" y="1076.5" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-20" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Octicons-2649/database-1255.svg" value="" vertex="1">
+          <mxGeometry height="36" width="27" x="84.57" y="177" as="geometry" />
+        </mxCell>
+        <mxCell id="7iPEdvbbrGhQClKvAli8-21" parent="1" style="shape=image;html=1;verticalAlign=top;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;imageAspect=0;aspect=fixed;image=https://icons.diagrams.net/icon-cache1/Material_Core-2642/settings-1197.svg" value="" vertex="1">
+          <mxGeometry height="31.5" width="31.5" x="30" y="355.25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
